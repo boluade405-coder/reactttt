@@ -1,7 +1,7 @@
 import { useEffect, useState, useRef, useCallback, useMemo } from "react";
 import { Maximize2 } from "lucide-react";
 import KpiCard from "@/components/features/KpiCard";
-import LiveClockBadge from "@/components/features/LiveClockBadge";
+import LiveClockBadge from "@/components/features/LiveCLockBadge";
 import AnalyticsView from "@/components/features/AnalyticsView";
 import InfoCardsView from "@/components/features/InfoCardsView";
 import TaxCategoryView from "@/components/features/TaxCategoryView";
