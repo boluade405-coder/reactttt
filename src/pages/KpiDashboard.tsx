@@ -148,7 +148,7 @@ export default function KpiDashboard() {
         accentColor: "#27ae60",
         trend: "up",
         extraLines: [
-          `Monthly July collection: ₦${formatCurrency(july.revenue * 1_000_000 ?? 0)}`,
+          `Monthly July collection: ₦${formatCurrency((july.revenue ?? 0) * 1_000_000)}`,
           `Average office risk: ${avgRisk.toFixed(1)}%`,
         ],
       },
