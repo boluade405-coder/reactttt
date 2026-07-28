@@ -1,7 +1,6 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react-swc";
 import path from "path";
-import viteCompression from "vite-plugin-compression";
 
 // https://vitejs.dev/config/
 export default defineConfig({
@@ -11,12 +10,6 @@ export default defineConfig({
   },
   plugins: [
     react(),
-    viteCompression({
-      algorithm: "gzip",
-      ext: ".gz",
-      threshold: 10240, // only compress files > 10KB
-      deleteOriginFile: false,
-    }),
   ],
   resolve: {
     alias: {

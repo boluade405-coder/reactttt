@@ -1,4 +1,4 @@
-import { KpiCardData } from "@/types/kpi";
+import { KpiCardData } from "../../types/kpi";
 import { useEffect, useRef, useState, useCallback } from "react";
 import { TrendingUp, TrendingDown, Minus } from "lucide-react";
 
