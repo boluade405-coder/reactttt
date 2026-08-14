@@ -1,195 +1,98 @@
 import React, { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { ArrowRight, Bell, FileText, LucideIcon, MapPin, MessageSquare, Monitor, Settings, Target } from 'lucide-react'
-import menuImage from '../assets/menu.png'
-// SmallCarousel removed — render grid layout for all viewports
+import { useIsMobile } from '../hooks/use-mobile'
+import SmallCarousel from '../components/ui/SmallCarousel'
+import heroRevenue from '../assets/hero-revenue.jpg'
+import heroTaxpayers from '../assets/hero-taxpayers.jpg'
+import menuHeroBg from '../assets/menu-hero-bg.jpg'
 
 const MENU_CARDS = [
   {
     id: 'revenue',
-    title: 'Tax Office Revenue',
-    subLabel: 'Office analytics',
-    description: 'Track revenue trends & performance.',
+    title: 'Tax Office Revenue Performance',
+    subtitle: 'Track revenue trends & performance.',
     path: '/revenue-analytics',
-    Icon: Monitor,
+    image: heroRevenue,
+    icon: 'trend',
+    iconBg: '#fff',
   },
   {
     id: 'taxpayers',
-    title: 'Taxpayers',
-    subLabel: 'Medium & Emerging',
-    description: 'Registrations, filings & revenue analytics by tax office.',
+    title: 'Medium & Emerging Taxpayers',
+    subtitle: 'Registrations, filings & revenue analytics by tax office.',
     path: '/taxpayers',
-    Icon: FileText,
+    image: heroTaxpayers,
+    icon: 'doc',
+    iconBg: '#fff',
   },
   {
     id: 'performance',
     title: 'Revenue Performance',
-    subLabel: 'Targets & collections',
-    description: 'Targets, collections & variance analysis.',
+    subtitle: 'Targets, collections & variance analysis.',
     path: '/revenue-performance',
-    Icon: Target,
+    image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&h=400&fit=crop&auto=format',
+    icon: 'target',
+    iconBg: '#fff',
   },
   {
     id: 'feedback',
     title: 'User Feedback',
-    subLabel: 'Improve the system',
-    description: 'Submit issues, access requests, and recommendations.',
+    subtitle: 'Submit issues, access requests, and recommendations.',
     path: '/feedback',
-    Icon: MessageSquare,
+    image: 'https://images.unsplash.com/photo-1600880292089-90a7e086ee0c?w=800&h=400&fit=crop&auto=format',
+    icon: 'chat',
+    iconBg: '#fff',
   },
   {
     id: 'map',
     title: 'Fullscreen Map',
-    subLabel: 'Geographic view',
-    description: 'Explore revenue distribution on a geographical map.',
+    subtitle: 'Explore revenue distribution on a geographical map.',
     path: '/fullscreen-map',
-    Icon: MapPin,
+    image: heroRevenue,
+    icon: 'target',
+    iconBg: '#fff',
   },
   {
-    id: 'notifications',
-    title: 'Notifications',
-    subLabel: 'Alerts & updates',
-    description: 'View system alerts, updates and notifications.',
-    path: '/notifications',
-    Icon: Bell,
+    id: 'ticker',
+    title: 'Stock & Tickers',
+    subtitle: 'Live revenue feeds and ticker overview.',
+    path: '/stock-ticker',
+    image: heroTaxpayers,
+    icon: 'trend',
+    iconBg: '#fff',
   },
   {
     id: 'reports',
     title: 'Reports',
-    subLabel: 'Performance reports',
-    description: 'Generate and download performance reports.',
+    subtitle: 'Generate and download performance reports.',
     path: '/reports',
-    Icon: FileText,
+    image: 'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=800&h=400&fit=crop&auto=format',
+    icon: 'doc',
+    iconBg: '#fff',
   },
   {
     id: 'settings',
     title: 'Settings',
-    subLabel: 'Application preferences',
-    description: 'Configure application preferences and integrations.',
+    subtitle: 'Configure application preferences and integrations.',
     path: '/settings',
-    Icon: Settings,
+    image: 'https://images.unsplash.com/photo-1508385082359-f2a9b6b6f4b6?w=800&h=400&fit=crop&auto=format',
+    icon: 'chat',
+    iconBg: '#fff',
   },
 ]
 
-interface PortalCardProps {
-  title: string
-  subLabel: string
-  description: string
-  Icon: LucideIcon
-  selected: boolean
-  onClick: () => void
-  className?: string
-  style?: React.CSSProperties
-  contentStyle?: React.CSSProperties
-  animationDelay?: string
-  visible?: boolean
-}
-
-const BRAND = '#8B1A1A'
-const BRAND_LIGHT = '#b52525'
-
-function PortalCard({ title, subLabel, description, Icon, selected, onClick, className = '', style, contentStyle, animationDelay, visible = true }: PortalCardProps) {
-  const [hovered, setHovered] = useState(false)
-
-  const gradientId = `portal-card-icon-gradient-${title.toLowerCase().replace(/\s+/g, '-')}`
-
-  return (
-    <div
-      onClick={onClick}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-      className={`cursor-pointer flex flex-col ${className} ${visible ? 'welcome-fade-in' : 'opacity-0'}`}
-      style={{
-        width: '100%',
-        background: `linear-gradient(to top right, ${BRAND}, ${BRAND} 40%, ${BRAND_LIGHT} 65%, ${BRAND} 100%)`,
-        padding: '2px',
-        borderRadius: '16px',
-        boxShadow: selected
-          ? '0 8px 28px rgba(139,26,26,0.50)'
-          : hovered
-          ? '0 6px 20px rgba(139,26,26,0.32)'
-          : '0 3px 12px rgba(139,26,26,0.15)',
-        transform: selected ? 'scale(1.03)' : hovered ? 'scale(1.02)' : 'scale(1)',
-        transition: 'transform 0.22s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.22s ease',
-        animationDelay: animationDelay,
-        ...style,
-      }}
-    >
-      <svg width="0" height="0" aria-hidden="true" focusable="false" style={{ position: 'absolute' }}>
-        <defs>
-          <linearGradient id={gradientId} x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#ff8b4a" />
-            <stop offset="100%" stopColor="#8B1A1A" />
-          </linearGradient>
-        </defs>
-      </svg>
-      <div className="flex items-center justify-between px-2 py-1.5" style={{ color: '#fff' }}>
-        <p
-          style={{
-            fontSize: '10px',
-            fontWeight: 600,
-            fontStyle: 'italic',
-            textShadow: '2px 2px 5px rgba(0,0,0,0.3)',
-            fontFamily: "'Raleway', sans-serif",
-          }}
-        >
-          {title}
-        </p>
-        <ArrowRight size={12} style={{ color: '#fff' }} />
-      </div>
-
-      <div
-        className="relative flex flex-col gap-1.5 overflow-hidden"
-        style={{
-          background: '#f7f3f3',
-          borderRadius: '14px',
-          padding: '10px',
-          minHeight: '5.5rem',
-          color: '#5a5a5a',
-          fontSize: '9px',
-          fontFamily: "'Raleway', sans-serif",
-          flex: 1,
-          display: 'flex',
-          justifyContent: 'space-between',
-          ...contentStyle,
-        }}
-      >
-        <div className="pointer-events-none absolute bottom-2 right-2">
-          <Icon
-            size={48}
-            style={{
-              stroke: `url(#${gradientId})`,
-              fill: 'none',
-              opacity: 0.1,
-              transform: 'rotate(15deg)',
-            }}
-          />
-        </div>
-
-        <div className="relative z-10 flex items-center gap-1.5">
-          <div
-            className="w-6 h-6 rounded-xl flex items-center justify-center"
-            style={{ background: 'rgba(139,26,26,0.12)' }}
-          >
-            <Icon
-              size={12}
-              style={{
-                stroke: `url(#${gradientId})`,
-                fill: 'none',
-              }}
-            />
-          </div>
-          <span style={{ fontWeight: 600, color: BRAND, fontSize: '10px' }}>{subLabel}</span>
-        </div>
-
-        <p className="relative z-10" style={{ lineHeight: 1.4, color: '#5a5a5a' }}>{description}</p>
-      </div>
-    </div>
-  )
+function MenuIcon({ type }: { type: string }) {
+  const cls = "w-5 h-5 text-gray-700"
+  if (type === 'trend') return <svg className={cls} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+  if (type === 'doc') return <svg className={cls} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+  if (type === 'target') return <svg className={cls} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+  if (type === 'chat') return <svg className={cls} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+  return null
 }
 
 export default function MenuPage() {
   const navigate = useNavigate()
+  const isMobile = useIsMobile()
   const [visible, setVisible] = useState(false)
   const [showPrompt, setShowPrompt] = useState(false)
 
@@ -206,15 +109,15 @@ export default function MenuPage() {
   }, [visible])
 
   return (
-    <div className="relative flex flex-col h-full" style={{ height: 'calc(100vh - 3.5rem)', overflow: 'hidden' }}>
+    <div className="space-y-6" style={{ minHeight: '100vh', overflow: 'auto' }}>
       {/* Hero (texts only; background/overlay removed) */}
-      <div className="relative z-10 flex flex-col items-center justify-center text-center py-6 px-4 flex-shrink-0" style={{ minHeight: 110 }}>
+      <div className="relative z-10 flex flex-col items-center justify-center text-center py-16 px-4" style={{ minHeight: 160 }}>
         <div className="relative w-full h-[5.5rem]">
             <h1 className={`absolute inset-x-0 top-0 mx-auto text-3xl sm:text-4xl lg:text-5xl font-semibold text-gray-900 leading-tight transition-all duration-500 ease-out ${showPrompt ? 'opacity-0 -translate-y-3' : 'opacity-100 translate-y-0'}`} style={{ transitionDuration: '1000ms' }}>
             Welcome to Tax intelligence
           </h1>
             <h1 className={`absolute inset-x-0 top-0 mx-auto text-3xl sm:text-4xl lg:text-5xl font-semibold text-gray-900 leading-tight transition-all duration-500 ease-out ${showPrompt ? 'animate-fade-up opacity-100' : 'opacity-0'}`} style={{ animationDuration: '1s', animationTimingFunction: 'ease-out', animationFillMode: 'forwards', transitionDelay: showPrompt ? '0.8s' : '0s' }}>
-            What would you like to <span className="bg-gradient-to-r from-[#8B1A1A] via-[#b52525] to-[#8B1A1A] bg-clip-text text-transparent">Analyze</span> today?
+            What would you like to <span className="text-[#8B1A1A]">Analyze</span> today?
           </h1>
         </div>
 
@@ -223,27 +126,67 @@ export default function MenuPage() {
         </p>
       </div>
 
-      {/* Menu Cards Grid (single grid for all viewports) */}
-      <div className="relative z-10 grid gap-3 mt-4 mx-auto max-w-[72rem] px-2 justify-items-center grid-cols-2 sm:grid-cols-3 lg:grid-cols-4">
-        {MENU_CARDS.map((card, index) => (
-          <PortalCard
-            key={card.id}
-            title={card.title}
-            subLabel={card.subLabel}
-            description={card.description}
-            Icon={card.Icon}
-            selected={false}
-            onClick={() => navigate(card.path)}
-            className="w-full min-h-[7rem] max-w-[10rem]"
-            animationDelay={`${(index + 1) * 80}ms`}
-          />
-        ))}
-      </div>
-      <div className="fixed bottom-0 right-0 z-10 mb-4 mr-4">
-        <div className="w-[12rem] sm:w-[14rem] md:w-[16rem] rounded-[24px] overflow-hidden shadow-xl shadow-black/20">
-          <img src={menuImage} alt="Menu" className="w-full h-auto object-cover" />
-        </div>
-      </div>
+      {/* Menu Cards Grid */}
+        {isMobile ? (
+          <SmallCarousel>
+            {MENU_CARDS.map((card, idx) => (
+              <button
+                key={card.id}
+                onClick={() => navigate(card.path)}
+                className={`group relative text-left rounded-xl p-4 transition-all duration-200 transform-gpu cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8B1A1A]/30 overflow-hidden hover:-translate-y-1 hover:scale-[1.02] hover:shadow-xl welcome-fade-in shadow-[0_14px_28px_rgba(15,23,42,0.12)] w-full min-h-[7rem]`}
+                style={{
+                  background: 'rgba(255,255,255,0.75)',
+                  backdropFilter: 'blur(12px)',
+                  WebkitBackdropFilter: 'blur(12px)',
+                  border: '1.5px solid rgba(200,200,200,0.6)',
+                  boxShadow: '0 3px 12px rgba(0,0,0,0.07)',
+                  animationDelay: `${180 + idx * 120}ms`,
+                }}
+              >
+                <div className="absolute top-3 right-3 transition-colors duration-200 text-[#9ca3af] group-hover:text-[#8B1A1A]">
+                  <svg className="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                </div>
+
+                <div className="relative w-9 h-9 rounded-xl flex items-center justify-center mb-3" style={{ background: 'rgba(255,255,255,0.95)', boxShadow: '0 2px 6px rgba(0,0,0,0.09)' }}>
+                  <MenuIcon type={card.icon} />
+                </div>
+
+                <h3 className="relative font-bold text-sm mb-1 transition-colors duration-200 text-[#2d3748] group-hover:text-[#8B1A1A]">{card.title}</h3>
+                <p className="relative text-[11px] leading-relaxed transition-colors duration-200 text-[#6b7280] group-hover:text-[#a03030]">{card.subtitle}</p>
+              </button>
+            ))}
+          </SmallCarousel>
+        ) : (
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2" style={{ padding: '0 1rem' }}>
+            {MENU_CARDS.map((card, idx) => (
+              <button
+                key={card.id}
+                onClick={() => navigate(card.path)}
+                className={`group relative text-left rounded-xl p-4 transition-all duration-200 transform-gpu cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8B1A1A]/30 overflow-hidden hover:-translate-y-1.5 hover:scale-[1.02] hover:shadow-xl welcome-fade-in shadow-[0_14px_28px_rgba(15,23,42,0.12)] w-full min-h-[7rem]`}
+                style={{
+                  background: 'rgba(255,255,255,0.75)',
+                  backdropFilter: 'blur(12px)',
+                  WebkitBackdropFilter: 'blur(12px)',
+                  border: '1.5px solid rgba(200,200,200,0.6)',
+                  boxShadow: '0 3px 12px rgba(0,0,0,0.07)',
+                  animationDelay: `${180 + idx * 120}ms`,
+                }}
+              >
+                <div className="absolute top-3 right-3 transition-colors duration-200 text-[#9ca3af] group-hover:text-[#8B1A1A]">
+                  <svg className="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                </div>
+
+                <div className="relative w-9 h-9 rounded-xl flex items-center justify-center mb-3" style={{ background: 'rgba(255,255,255,0.95)', boxShadow: '0 2px 6px rgba(0,0,0,0.09)' }}>
+                  <MenuIcon type={card.icon} />
+                </div>
+
+                <h3 className="relative font-bold text-sm mb-1 transition-colors duration-200 text-[#2d3748] group-hover:text-[#8B1A1A]">{card.title}</h3>
+                <p className="relative text-[11px] leading-relaxed transition-colors duration-200 text-[#6b7280] group-hover:text-[#a03030]">{card.subtitle}</p>
+              </button>
+            ))}
+          </div>
+        )}
+
 
     </div>
   )

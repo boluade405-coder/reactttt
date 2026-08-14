@@ -117,7 +117,7 @@ export default function RadialGauge() {
           </div>
 
           {/* Scrollable Middle Content */}
-          <div className="flex-1 overflow-y-auto min-h-0 space-y-4 py-4">
+          <div data-lenis-prevent className="flex-1 overflow-y-auto min-h-0 space-y-4 py-4">
             <div>
               <h3 className="text-gray-500 text-xs mb-3 font-medium">Zone Revenue Comparison (₦M)</h3>
               <div className="h-44">

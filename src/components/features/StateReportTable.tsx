@@ -5,6 +5,7 @@ import {
   AlertCircle, Clock, X, ChevronDown
 } from "lucide-react";
 import { TAX_OFFICES } from "../../constants/data";
+import { useLoading } from "../../hooks/useLoading";
 
 const ZONE_OPTS = ["All Zones", "North West", "North East", "North Central", "South West", "South East", "South South"];
 const STATUS_OPTS = ["All", "Active", "At Risk", "Under Review"];
@@ -50,6 +51,10 @@ export default function StateReportTable() {
   const [statusFilter, setStatusFilter] = useState("All");
   const [zoneOpen, setZoneOpen] = useState(false);
   const [statusOpen, setStatusOpen] = useState(false);
+  const [filterTrigger, setFilterTrigger] = useState(0);
+  const filterLoading = useLoading(180, [filterTrigger]);
+  const showFilterSkeleton = filterTrigger > 0 && filterLoading;
+  const triggerFilter = () => setFilterTrigger((value) => value + 1);
 
   const tableData = useMemo(() =>
     TAX_OFFICES.map((office) => {
@@ -100,7 +105,7 @@ export default function StateReportTable() {
           <Search className="w-3 h-3 text-gray-400 absolute left-2.5 pointer-events-none" />
           <input
             value={search}
-            onChange={(e) => setSearch(e.target.value)}
+            onChange={(e) => { setSearch(e.target.value); triggerFilter() }}
             placeholder="Search office or state..."
             className="bg-gray-50 border border-gray-200 rounded-lg pl-7 pr-7 py-1.5 text-gray-600 text-xs placeholder-gray-400 focus:outline-none focus:border-gray-300 w-44"
           />
@@ -125,7 +130,7 @@ export default function StateReportTable() {
               {ZONE_OPTS.map((z) => (
                 <button
                   key={z}
-                  onClick={() => { setZoneFilter(z); setZoneOpen(false); }}
+                  onClick={() => { setZoneFilter(z); setZoneOpen(false); triggerFilter() }}
                   className={cn("w-full text-left px-3 py-2 hover:bg-gray-50 transition-colors", zoneFilter === z ? "text-gray-900 font-medium" : "text-gray-500")}
                 >
                   {z}
@@ -148,7 +153,7 @@ export default function StateReportTable() {
               {STATUS_OPTS.map((s) => (
                 <button
                   key={s}
-                  onClick={() => { setStatusFilter(s); setStatusOpen(false); }}
+                  onClick={() => { setStatusFilter(s); setStatusOpen(false); triggerFilter() }}
                   className={cn("w-full text-left px-3 py-2 hover:bg-gray-50 transition-colors", statusFilter === s ? "text-gray-900 font-medium" : "text-gray-500")}
                 >
                   {s}
@@ -183,7 +188,21 @@ export default function StateReportTable() {
               </tr>
             </thead>
             <tbody>
-              {filtered.length === 0 ? (
+              {showFilterSkeleton ? (
+                Array.from({ length: 5 }).map((_, i) => (
+                  <tr key={i} className="border-b border-gray-100">
+                    <td className="py-2.5 pr-3"><span className="skeleton inline-block h-3 w-4 rounded" /></td>
+                    <td className="py-2.5 pr-3"><span className="skeleton inline-block h-3 w-24 rounded" /></td>
+                    <td className="py-2.5 pr-3"><span className="skeleton inline-block h-3 w-32 rounded" /></td>
+                    <td className="py-2.5 pr-3"><span className="skeleton inline-block h-3 w-16 rounded" /></td>
+                    <td className="py-2.5 pr-3 text-right"><span className="skeleton inline-block h-3 w-20 rounded ml-auto" /></td>
+                    <td className="py-2.5 pr-3 text-right"><span className="skeleton inline-block h-3 w-16 rounded ml-auto" /></td>
+                    <td className="py-2.5 pr-3 text-right"><span className="skeleton inline-block h-3 w-16 rounded ml-auto" /></td>
+                    <td className="py-2.5 pr-3 text-right"><span className="skeleton inline-block h-3 w-12 rounded ml-auto" /></td>
+                    <td className="py-2.5 text-right"><span className="skeleton inline-block h-3 w-16 rounded ml-auto" /></td>
+                  </tr>
+                ))
+              ) : filtered.length === 0 ? (
                 <tr>
                   <td colSpan={9} className="py-12 text-center text-gray-400">No offices match your current filters</td>
                 </tr>

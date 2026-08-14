@@ -10,7 +10,7 @@ const sparklines: Record<string, number[]> = {
   "July Target": [3.1, 3.2, 3.28, 3.33, 3.36, 3.39],
 };
 
-// ─── Sparkline SVG ────────────────────────────────────────────────────────────
+// ─── Sparkline SVG ──────────────────────────────────────────────────
 function Sparkline({ data, color, visible }: { data: number[]; color: string; visible: boolean }) {
   const W = 90; const H = 28;
   const min = Math.min(...data);
@@ -209,7 +209,7 @@ export default function KpiCard({
       }} />
 
       {/* ── Inner padding container ───────────────────────────────────────── */}
-      <div className="flex flex-col h-full" style={{ padding: "24px 24px 20px" }}>
+      <div className="flex flex-col h-full overflow-auto min-h-0" style={{ padding: "24px 24px 20px", WebkitOverflowScrolling: "touch" }}>
 
         {/* ── Header row ────────────────────────────────────────────────── */}
         <div className="flex items-center justify-between shrink-0 mb-4">

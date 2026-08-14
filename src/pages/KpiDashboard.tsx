@@ -115,6 +115,8 @@ export default function KpiDashboard() {
       transition: `opacity ${MORPH_MS}ms ${ease}, transform ${MORPH_MS}ms ${ease}, filter ${MORPH_MS * 0.7}ms ease`,
       pointerEvents: (!isMorphing && vis) ? "auto" : "none",
       willChange: "opacity, transform, filter",
+      overflow: "auto",
+      WebkitOverflowScrolling: "touch",
     };
   };
 
@@ -146,7 +148,7 @@ export default function KpiDashboard() {
         percentage: avgAchievement,
         progressColor: "#27ae60",
         accentColor: "#27ae60",
-        trend: "up",
+        trend: "up" as const,
         extraLines: [
           `Monthly July collection: ₦${formatCurrency((july.revenue ?? 0) * 1_000_000)}`,
           `Average office risk: ${avgRisk.toFixed(1)}%`,
@@ -161,7 +163,7 @@ export default function KpiDashboard() {
         percentage: avgAchievement,
         progressColor: "#eb984e",
         accentColor: "#8b1a1a",
-        trend: "up",
+        trend: "up" as const,
         extraLines: [
           `Top performer: ${topOffice?.fullName ?? "N/A"}`,
           `YTD growth: ${topOffice?.ytdGrowth?.toFixed(1) ?? 0}%`,
@@ -176,7 +178,7 @@ export default function KpiDashboard() {
         percentage: avgAchievement,
         progressColor: "#c0392b",
         accentColor: "#c0392b",
-        trend: avgAchievement >= 50 ? "up" : "down",
+        trend: avgAchievement >= 50 ? ("up" as const) : ("down" as const),
         extraLines: [
           `Office avg risk: ${avgRisk.toFixed(1)}%`,
           `${TAX_OFFICES.length} office records updated`,
@@ -191,7 +193,7 @@ export default function KpiDashboard() {
         percentage: july?.target ? Math.round((july.revenue / july.target) * 100) : 0,
         progressColor: "#3498db",
         accentColor: "#3498db",
-        trend: (july?.revenue ?? 0) >= (july?.target ?? 0) ? "up" : "down",
+        trend: (july?.revenue ?? 0) >= (july?.target ?? 0) ? ("up" as const) : ("down" as const),
         extraLines: [
           `Revenue target: ₦${formatCurrency((july?.target ?? 0) * 1_000_000)}`,
           `Current month: Jul`,

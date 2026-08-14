@@ -1,9 +1,11 @@
 import React, { Suspense, lazy } from 'react'
+import './App.css'
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import Layout from './components/layout/layout'
 import ErrorBoundary from './components/ErrorBoundary'
 import TaxpayersLoader from './components/ui/TaxpayersLoader'
+import { useLenis } from './hooks/useLenis'
 
 const MenuPage = lazy(() => import('./pages/MenuPage'))
 const RevenueAnalyticsPage = lazy(() => import('./pages/RevenueAnalyticsPage'))
@@ -18,6 +20,7 @@ const NotFoundPage = lazy(() => import('./pages/NotFoundPage'))
 const KPIDashboardPage = lazy(() => import('./pages/KPIDashboardPage'))
 const FullscreenMapPage = lazy(() => import('./pages/FullscreenMapPage'))
 const NotificationsPage = lazy(() => import('./pages/NotificationsPage'))
+const TaxDefaultPage = lazy(() => import('./pages/TaxDefaultPage'))
 
 function PageLoader() {
   return (
@@ -46,6 +49,7 @@ function PageTransition({ children }: { children: React.ReactNode }) {
 
 export default function App() {
   const location = useLocation()
+  useLenis()
 
   return (
     <Layout>
@@ -69,6 +73,7 @@ export default function App() {
             <Route path="/fullscreen-map" element={<PageTransition><FullscreenMapPage /></PageTransition>} />
             <Route path="/feedback" element={<PageTransition><UserFeedbackPage /></PageTransition>} />
             <Route path="/notifications" element={<PageTransition><NotificationsPage /></PageTransition>} />
+            <Route path="/tax-default" element={<PageTransition><TaxDefaultPage /></PageTransition>} />
             <Route path="/office/:id" element={<PageTransition><TaxOfficePage /></PageTransition>} />
             <Route path="/tax-type" element={<Navigate to="/tax-type/CIT" replace />} />
             <Route path="/tax-type/:taxType" element={<PageTransition><TaxTypeDetailPage /></PageTransition>} />

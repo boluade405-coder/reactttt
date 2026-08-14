@@ -267,7 +267,7 @@ export default function TopTaxTypeCard() {
           </div>
 
           {/* Scrollable Content */}
-          <div className="flex-1 overflow-y-auto min-h-0 space-y-4 p-6 pt-4">
+          <div data-lenis-prevent className="flex-1 overflow-y-auto min-h-0 space-y-4 p-6 pt-4">
             <div className="flex items-center gap-6 flex-wrap">
               <div>
                 <p className="text-gray-400 text-xs mb-0.5">#1 {filteredTopTaxType.name}</p>

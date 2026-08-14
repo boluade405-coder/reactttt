@@ -409,7 +409,7 @@ export default function TaxOfficeWidget({ initialOfficeId, hideOfficeSelector, h
         onTouchMove={handleTouchMove}
         onTouchEnd={handleTouchEnd}
       >
-        <div ref={detailTopRef} className="flex-1 flex flex-col min-w-0 p-4 gap-3 overflow-y-auto">
+        <div ref={detailTopRef} data-lenis-prevent className="flex-1 flex flex-col min-w-0 p-4 gap-3 overflow-y-auto">
           {/* Header */}
           <div className="flex items-start justify-between gap-3 flex-wrap">
             <div>

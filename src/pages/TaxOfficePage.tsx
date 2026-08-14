@@ -8,6 +8,7 @@ import Sparkline from '../components/ui/sparkline'
 import TaxOfficeWidget from '../components/features/TaxOfficeWidget'
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog'
 import IAChatInput from '../components/ui/IAChatInput'
+import { useLoading } from '../hooks/useLoading'
 
 // ─── Animated number counter ───────────────────────────────────────────────
 function AnimatedNumber({ target, prefix = '', suffix = '', decimals = 0, duration = 900 }: {
@@ -294,6 +295,11 @@ export default function TaxOfficePage() {
   const [statusFilter, setStatusFilter] = useState<string>('All')
   const [sortBy, setSortBy] = useState<'revenue' | 'riskScore' | 'lastFiled'>('revenue')
   const [selectedTaxpayer, setSelectedTaxpayer] = useState<Taxpayer | null>(null)
+  const [filterTrigger, setFilterTrigger] = useState(0)
+  const filterLoading = useLoading(220, [filterTrigger])
+  const showFilterSkeleton = filterTrigger > 0 && filterLoading
+
+  const triggerFilter = () => setFilterTrigger((value) => value + 1)
 
   // Resolve office or branch (branch ids are formatted as `${officeId}-${label}`)
   let office = TAX_OFFICES.find(o => o.id === id)
@@ -501,7 +507,7 @@ export default function TaxOfficePage() {
                   <svg className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-gray-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" /></svg>
                   <IAChatInput
                     value={taxpayerSearch}
-                    onChange={e => setTaxpayerSearch((e.target as HTMLInputElement).value)}
+                    onChange={e => { setTaxpayerSearch((e.target as HTMLInputElement).value); triggerFilter() }}
                     placeholder="Search taxpayers..."
                     inputClassName="pl-8 pr-3 py-1.5 text-xs border border-gray-200 rounded-lg bg-gray-50 focus:outline-none focus:border-[#8B1A1A] focus:ring-1 focus:ring-[#8B1A1A]/10 transition-all w-44"
                   />
@@ -511,7 +517,7 @@ export default function TaxOfficePage() {
                   {['All', 'Filed', 'Pending', 'Overdue'].map(s => (
                     <button
                       key={s}
-                      onClick={() => setStatusFilter(s)}
+                      onClick={() => { setStatusFilter(s); triggerFilter() }}
                       className={`px-2.5 py-1 text-[10px] font-semibold rounded-lg transition-all ${statusFilter === s ? 'bg-[#8B1A1A] text-white' : 'bg-gray-100 text-gray-500 hover:bg-gray-200'}`}
                     >
                       {s}
@@ -521,14 +527,45 @@ export default function TaxOfficePage() {
               </div>
             </div>
 
-            {filteredTaxpayers.length === 0 ? (
+            {showFilterSkeleton ? (
+              <div className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
+                <div data-lenis-prevent className="max-h-[430px] overflow-y-auto">
+                  <table className="min-w-full text-xs">
+                    <thead className="bg-white">
+                      <tr className="sticky top-0 z-10 border-b border-gray-200 bg-white">
+                        <th className="px-3 py-3 text-left text-[10px] font-semibold uppercase tracking-wider text-gray-500">Taxpayer</th>
+                        <th className="px-2 py-3 text-left text-[10px] font-semibold uppercase tracking-wider text-gray-500">TIN</th>
+                        <th className="px-2 py-3 text-left text-[10px] font-semibold uppercase tracking-wider text-gray-500">Segment</th>
+                        <th className="px-2 py-3 text-right text-[10px] font-semibold uppercase tracking-wider text-gray-500">Revenue</th>
+                        <th className="px-2 py-3 text-right text-[10px] font-semibold uppercase tracking-wider text-gray-500">Risk</th>
+                        <th className="px-2 py-3 text-center text-[10px] font-semibold uppercase tracking-wider text-gray-500">Status</th>
+                        <th className="px-3 py-3 text-right text-[10px] font-semibold uppercase tracking-wider text-gray-500">Last Filed</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-[#8B1A1A]/40">
+                      {Array.from({ length: 6 }).map((_, idx) => (
+                        <tr key={idx} className="border-b border-gray-100">
+                          <td className="px-3 py-3"><span className="skeleton inline-block h-3 w-24 rounded" /></td>
+                          <td className="px-2 py-3"><span className="skeleton inline-block h-3 w-16 rounded" /></td>
+                          <td className="px-2 py-3"><span className="skeleton inline-block h-3 w-20 rounded" /></td>
+                          <td className="px-2 py-3 text-right"><span className="skeleton inline-block h-3 w-14 rounded ml-auto" /></td>
+                          <td className="px-2 py-3 text-right"><span className="skeleton inline-block h-3 w-10 rounded ml-auto" /></td>
+                          <td className="px-2 py-3 text-center"><span className="skeleton inline-block h-3 w-12 rounded mx-auto" /></td>
+                          <td className="px-3 py-3 text-right"><span className="skeleton inline-block h-3 w-16 rounded ml-auto" /></td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            ) : filteredTaxpayers.length === 0 ? (
               <div className="py-12 text-center">
                 <p className="text-gray-400 text-sm">No taxpayers match your filter</p>
                 <p className="text-xs text-gray-300 mt-1">This demo uses shared taxpayer data</p>
               </div>
             ) : (
               <div className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
-                <div className="max-h-[430px] overflow-y-auto">
+                <div data-lenis-prevent className="max-h-[430px] overflow-y-auto">
                   <table className="min-w-full text-xs">
                     <thead className="bg-white">
                       <tr className="sticky top-0 z-10 border-b border-gray-200 bg-white">

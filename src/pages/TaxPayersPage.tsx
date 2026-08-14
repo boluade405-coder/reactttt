@@ -4,6 +4,7 @@ import { TAXPAYERS, formatCurrency } from '../constants/data'
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog'
 import IAChatInput from '../components/ui/IAChatInput'
 import TaxpayersLoader from '../components/ui/TaxpayersLoader'
+import { useLoading } from '../hooks/useLoading'
 import heroTaxpayers from '../assets/hero-taxpayers.jpg'
 
 type StatusFilter = 'All Status' | 'Filed' | 'Pending' | 'Overdue'
@@ -19,6 +20,11 @@ export default function TaxpayersPage() {
   const [insightIndex, setInsightIndex] = useState(0)
   const [insightVisible, setInsightVisible] = useState(true)
   const [selectedTaxpayer, setSelectedTaxpayer] = useState<Taxpayer | null>(null)
+  const [filterTrigger, setFilterTrigger] = useState(0)
+  const filterLoading = useLoading(280, [filterTrigger])
+  const showFilterSkeleton = filterTrigger > 0 && filterLoading
+
+  const triggerFilter = () => setFilterTrigger((value) => value + 1)
 
   useEffect(() => {
     const timeout = window.setTimeout(() => setIsLoading(false), 3000)
@@ -234,7 +240,7 @@ export default function TaxpayersPage() {
                     node: (
                       <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 21v-2a4 4 0 0 0-3-3.87"/><path d="M4 21v-2a4 4 0 0 1 3-3.87"/><circle cx="12" cy="7" r="4"/></svg>
                     ),
-                    onClick: () => setSearchMode(s => s === 'name' ? 'all' : 'name'),
+                    onClick: () => { setSearchMode(s => s === 'name' ? 'all' : 'name'); triggerFilter() },
                     active: searchMode === 'name',
                     title: 'Search by name'
                   },
@@ -242,7 +248,7 @@ export default function TaxpayersPage() {
                     node: (
                       <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 2L3 7v6c0 5 3 9 9 11 6-2 9-6 9-11V7l-9-5z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
                     ),
-                    onClick: () => setSearchMode(s => s === 'risk' ? 'all' : 'risk'),
+                    onClick: () => { setSearchMode(s => s === 'risk' ? 'all' : 'risk'); triggerFilter() },
                     active: searchMode === 'risk',
                     title: 'Search by risk'
                   },
@@ -250,7 +256,7 @@ export default function TaxpayersPage() {
                     node: (
                       <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="4" width="18" height="16" rx="2" ry="2"/><path d="M7 8h10"/><path d="M7 12h6"/></svg>
                     ),
-                    onClick: () => setSearchMode(s => s === 'tin' ? 'all' : 'tin'),
+                    onClick: () => { setSearchMode(s => s === 'tin' ? 'all' : 'tin'); triggerFilter() },
                     active: searchMode === 'tin',
                     title: 'Search by TIN'
                   }
@@ -262,7 +268,7 @@ export default function TaxpayersPage() {
               <button
                 type="button"
                 key={filter}
-                onClick={() => setStatusFilter(filter)}
+                onClick={() => { setStatusFilter(filter); triggerFilter() }}
                 className={`pill-btn ${statusFilter === filter ? 'pill-btn-active' : 'pill-btn-inactive'}`}
               >
                 {filter}
@@ -273,7 +279,7 @@ export default function TaxpayersPage() {
               <button
                 type="button"
                 key={filter}
-                onClick={() => setSegmentFilter(filter)}
+                onClick={() => { setSegmentFilter(filter); triggerFilter() }}
                 className={`pill-btn ${segmentFilter === filter ? 'pill-btn-active' : 'pill-btn-inactive'}`}
               >
                 {filter}
@@ -286,16 +292,49 @@ export default function TaxpayersPage() {
           <div className="mb-4 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <p className="text-base font-semibold text-gray-800">Taxpayer Roster</p>
-              <p className="mt-0.5 text-xs text-gray-400">{filtered.length} registered accounts</p>
+              <p className="mt-0.5 text-xs text-gray-400">
+                {showFilterSkeleton ? <span className="skeleton inline-block h-3 w-24 rounded" /> : `${filtered.length} registered accounts`}
+              </p>
             </div>
             <p className="text-xs uppercase tracking-wide text-gray-500">Tap a row to view details</p>
           </div>
 
-          {filtered.length === 0 ? (
+          {showFilterSkeleton ? (
+            <div className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
+              <div data-lenis-prevent className="max-h-[430px] overflow-y-auto">
+                <table className="min-w-full text-xs">
+                  <thead className="bg-white">
+                    <tr className="sticky top-0 z-10 border-b border-gray-200 bg-white">
+                      <th className="px-3 py-3 text-left text-[10px] font-semibold uppercase tracking-wider text-gray-500">Taxpayer</th>
+                      <th className="px-2 py-3 text-left text-[10px] font-semibold uppercase tracking-wider text-gray-500">TIN</th>
+                      <th className="px-2 py-3 text-left text-[10px] font-semibold uppercase tracking-wider text-gray-500">Segment</th>
+                      <th className="px-2 py-3 text-right text-[10px] font-semibold uppercase tracking-wider text-gray-500">Revenue</th>
+                      <th className="px-2 py-3 text-right text-[10px] font-semibold uppercase tracking-wider text-gray-500">Risk</th>
+                      <th className="px-2 py-3 text-center text-[10px] font-semibold uppercase tracking-wider text-gray-500">Status</th>
+                      <th className="px-3 py-3 text-right text-[10px] font-semibold uppercase tracking-wider text-gray-500">Last Filed</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[#8B1A1A]/40">
+                    {Array.from({ length: 6 }).map((_, idx) => (
+                      <tr key={idx} className="border-b border-gray-100">
+                        <td className="px-3 py-3"><span className="skeleton inline-block h-3 w-24 rounded" /></td>
+                        <td className="px-2 py-3"><span className="skeleton inline-block h-3 w-16 rounded" /></td>
+                        <td className="px-2 py-3"><span className="skeleton inline-block h-3 w-20 rounded" /></td>
+                        <td className="px-2 py-3 text-right"><span className="skeleton inline-block h-3 w-14 rounded ml-auto" /></td>
+                        <td className="px-2 py-3 text-right"><span className="skeleton inline-block h-3 w-10 rounded ml-auto" /></td>
+                        <td className="px-2 py-3 text-center"><span className="skeleton inline-block h-3 w-12 rounded mx-auto" /></td>
+                        <td className="px-3 py-3 text-right"><span className="skeleton inline-block h-3 w-16 rounded ml-auto" /></td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          ) : filtered.length === 0 ? (
             <div className="py-12 text-center text-sm text-gray-400">No taxpayers match your filters.</div>
           ) : (
             <div className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
-              <div className="max-h-[430px] overflow-y-auto">
+              <div data-lenis-prevent className="max-h-[430px] overflow-y-auto">
                 <table className="min-w-full text-xs">
                   <thead className="bg-white">
                     <tr className="sticky top-0 z-10 border-b border-gray-200 bg-white">

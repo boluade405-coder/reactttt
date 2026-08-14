@@ -121,6 +121,7 @@ function InfoCardItem({ card, visible, delay, activeIndex }: InfoCardItemProps) 
         flexDirection: "column",
         fontFamily: "'Raleway', sans-serif",
         height: "100%",
+        minWidth: "260px",
       }}
     >
       {/* Image section */}
@@ -386,7 +387,7 @@ export default function InfoCardsView({ visible }: InfoCardsViewProps) {
     infoCards[(windowStart + 2) % infoCards.length],
     infoCards[(windowStart + 3) % infoCards.length],
   ];
-
+  
   return (
     <div
       className="w-full h-full flex flex-col gap-4 overflow-hidden"
@@ -435,18 +436,23 @@ export default function InfoCardsView({ visible }: InfoCardsViewProps) {
 
       {/* ── Cards grid ──────────────────────────────────────────────────────── */}
       <div
-        className="flex-1 min-h-0 grid gap-4"
-        style={{ gridTemplateColumns: "repeat(4, 1fr)" }}
+        className="flex-1 min-h-0"
+        style={{ overflowX: "auto", paddingBottom: "6px" }}
       >
-        {visibleCards.map((card, i) => (
-          <InfoCardItem
-            key={`${card.id}-${windowStart}`}
-            card={card}
-            visible={cardsVisible}
-            delay={80 + i * 90}
-            activeIndex={spotlightIdx}
-          />
-        ))}
+        <div
+          className="h-full grid gap-4"
+          style={{ gridTemplateColumns: "repeat(4, minmax(260px, 1fr))", minWidth: "1024px" }}
+        >
+          {visibleCards.map((card, i) => (
+            <InfoCardItem
+              key={`${card.id}-${windowStart}`}
+              card={card}
+              visible={cardsVisible}
+              delay={80 + i * 90}
+              activeIndex={spotlightIdx}
+            />
+          ))}
+        </div>
       </div>
 
       {/* ── Scrolling ticker ────────────────────────────────────────────────── */}
