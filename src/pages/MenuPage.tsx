@@ -82,7 +82,7 @@ const MENU_CARDS = [
 ]
 
 function MenuIcon({ type }: { type: string }) {
-  const cls = "w-5 h-5 text-gray-700"
+  const cls = "w-8 h-8 text-white"
   if (type === 'trend') return <svg className={cls} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
   if (type === 'doc') return <svg className={cls} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
   if (type === 'target') return <svg className={cls} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
@@ -128,62 +128,54 @@ export default function MenuPage() {
 
       {/* Menu Cards Grid */}
         {isMobile ? (
-          <SmallCarousel>
+          <div className="flex justify-center">
+            <SmallCarousel>
             {MENU_CARDS.map((card, idx) => (
               <button
                 key={card.id}
+                type="button"
                 onClick={() => navigate(card.path)}
-                className={`group relative text-left rounded-xl p-4 transition-all duration-200 transform-gpu cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8B1A1A]/30 overflow-hidden hover:-translate-y-1 hover:scale-[1.02] hover:shadow-xl welcome-fade-in shadow-[0_14px_28px_rgba(15,23,42,0.12)] w-full min-h-[7rem]`}
-                style={{
-                  background: 'rgba(255,255,255,0.75)',
-                  backdropFilter: 'blur(12px)',
-                  WebkitBackdropFilter: 'blur(12px)',
-                  border: '1.5px solid rgba(200,200,200,0.6)',
-                  boxShadow: '0 3px 12px rgba(0,0,0,0.07)',
-                  animationDelay: `${180 + idx * 120}ms`,
-                }}
+                aria-label={card.title}
+                className="group flex flex-col items-center gap-1 border-none bg-transparent p-1 rounded-2xl transition-transform duration-200 hover:scale-[1.02]"
+                style={{ animationDelay: `${180 + idx * 120}ms` }}
               >
-                <div className="absolute top-3 right-3 transition-colors duration-200 text-[#9ca3af] group-hover:text-[#8B1A1A]">
-                  <svg className="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                <div className="relative w-[72px] h-[72px]">
+                  <div className="absolute inset-0 rounded-[20px] translate-x-[4px] translate-y-[4px]" style={{ background: 'rgba(214,48,49,0.24)' }} />
+                  <div className="relative w-full h-full rounded-[20px] flex items-center justify-center shadow-md" style={{ background: 'linear-gradient(145deg, #d63031, #8B1A1A)' }}>
+                    <MenuIcon type={card.icon} />
+                  </div>
                 </div>
-
-                <div className="relative w-9 h-9 rounded-xl flex items-center justify-center mb-3" style={{ background: 'rgba(255,255,255,0.95)', boxShadow: '0 2px 6px rgba(0,0,0,0.09)' }}>
-                  <MenuIcon type={card.icon} />
-                </div>
-
-                <h3 className="relative font-bold text-sm mb-1 transition-colors duration-200 text-[#2d3748] group-hover:text-[#8B1A1A]">{card.title}</h3>
-                <p className="relative text-[11px] leading-relaxed transition-colors duration-200 text-[#6b7280] group-hover:text-[#a03030]">{card.subtitle}</p>
+                <span className="text-[11px] font-semibold text-center leading-tight" style={{ color: '#1a1a1a', fontFamily: "'Raleway', sans-serif", fontWeight: 600 }}>
+                  {card.title}
+                </span>
               </button>
             ))}
-          </SmallCarousel>
+            </SmallCarousel>
+          </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2" style={{ padding: '0 1rem' }}>
+          <div className="flex justify-center">
+            <div className="grid grid-cols-3 gap-x-3 gap-y-3" style={{ padding: '0 1rem' }}>
             {MENU_CARDS.map((card, idx) => (
               <button
                 key={card.id}
+                type="button"
                 onClick={() => navigate(card.path)}
-                className={`group relative text-left rounded-xl p-4 transition-all duration-200 transform-gpu cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8B1A1A]/30 overflow-hidden hover:-translate-y-1.5 hover:scale-[1.02] hover:shadow-xl welcome-fade-in shadow-[0_14px_28px_rgba(15,23,42,0.12)] w-full min-h-[7rem]`}
-                style={{
-                  background: 'rgba(255,255,255,0.75)',
-                  backdropFilter: 'blur(12px)',
-                  WebkitBackdropFilter: 'blur(12px)',
-                  border: '1.5px solid rgba(200,200,200,0.6)',
-                  boxShadow: '0 3px 12px rgba(0,0,0,0.07)',
-                  animationDelay: `${180 + idx * 120}ms`,
-                }}
+                aria-label={card.title}
+                className="group flex flex-col items-center gap-1 border-none bg-transparent p-1 rounded-2xl transition-transform duration-200 hover:scale-[1.02]"
+                style={{ animationDelay: `${180 + idx * 120}ms` }}
               >
-                <div className="absolute top-3 right-3 transition-colors duration-200 text-[#9ca3af] group-hover:text-[#8B1A1A]">
-                  <svg className="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                <div className="relative w-[72px] h-[72px]">
+                  <div className="absolute inset-0 rounded-[20px] translate-x-[4px] translate-y-[4px]" style={{ background: 'rgba(214,48,49,0.24)' }} />
+                  <div className="relative w-full h-full rounded-[20px] flex items-center justify-center shadow-md" style={{ background: 'linear-gradient(145deg, #d63031, #8B1A1A)' }}>
+                    <MenuIcon type={card.icon} />
+                  </div>
                 </div>
-
-                <div className="relative w-9 h-9 rounded-xl flex items-center justify-center mb-3" style={{ background: 'rgba(255,255,255,0.95)', boxShadow: '0 2px 6px rgba(0,0,0,0.09)' }}>
-                  <MenuIcon type={card.icon} />
-                </div>
-
-                <h3 className="relative font-bold text-sm mb-1 transition-colors duration-200 text-[#2d3748] group-hover:text-[#8B1A1A]">{card.title}</h3>
-                <p className="relative text-[11px] leading-relaxed transition-colors duration-200 text-[#6b7280] group-hover:text-[#a03030]">{card.subtitle}</p>
+                <span className="text-[11px] font-semibold text-center leading-tight" style={{ color: '#1a1a1a', fontFamily: "'Raleway', sans-serif", fontWeight: 600 }}>
+                  {card.title}
+                </span>
               </button>
             ))}
+            </div>
           </div>
         )}
 

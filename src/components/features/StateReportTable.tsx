@@ -6,6 +6,7 @@ import {
 } from "lucide-react";
 import { TAX_OFFICES } from "../../constants/data";
 import { useLoading } from "../../hooks/useLoading";
+import { useMouseAutoScroll } from "../../hooks/useMouseAutoScroll";
 
 const ZONE_OPTS = ["All Zones", "North West", "North East", "North Central", "South West", "South East", "South South"];
 const STATUS_OPTS = ["All", "Active", "At Risk", "Under Review"];
@@ -55,6 +56,7 @@ export default function StateReportTable() {
   const filterLoading = useLoading(180, [filterTrigger]);
   const showFilterSkeleton = filterTrigger > 0 && filterLoading;
   const triggerFilter = () => setFilterTrigger((value) => value + 1);
+  const scrollContainerRef = useMouseAutoScroll({ speed: 2, activationButton: 'middle' });
 
   const tableData = useMemo(() =>
     TAX_OFFICES.map((office) => {
@@ -178,7 +180,12 @@ export default function StateReportTable() {
       )}
 
       <div className="overflow-hidden rounded-xl border border-gray-100">
-        <div className="max-h-80 overflow-y-auto">
+        <div
+          ref={scrollContainerRef}
+          data-lenis-prevent
+          aria-label="Full State Report results"
+          className="max-h-80 overflow-y-auto overscroll-contain"
+        >
           <table className="w-full text-xs">
             <thead>
               <tr className="border-b border-gray-200 sticky top-0 bg-white z-10">

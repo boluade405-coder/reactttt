@@ -529,7 +529,7 @@ export default function TaxOfficePage() {
 
             {showFilterSkeleton ? (
               <div className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
-                <div data-lenis-prevent className="max-h-[430px] overflow-y-auto">
+                <div data-lenis-prevent aria-label="Taxpayer roster loading results" className="max-h-[430px] overflow-y-auto overscroll-contain">
                   <table className="min-w-full text-xs">
                     <thead className="bg-white">
                       <tr className="sticky top-0 z-10 border-b border-gray-200 bg-white">
@@ -565,7 +565,7 @@ export default function TaxOfficePage() {
               </div>
             ) : (
               <div className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
-                <div data-lenis-prevent className="max-h-[430px] overflow-y-auto">
+                <div data-lenis-prevent aria-label="Taxpayer roster results" className="max-h-[430px] overflow-y-auto overscroll-contain">
                   <table className="min-w-full text-xs">
                     <thead className="bg-white">
                       <tr className="sticky top-0 z-10 border-b border-gray-200 bg-white">
